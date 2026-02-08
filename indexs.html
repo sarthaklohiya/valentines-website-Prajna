@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prajna 💖 Valentine</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #ffe5ec;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 350px;
+    margin: auto;
+    margin-top: 15vh;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #e63946;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+  }
+
+  .yes-button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .no-button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    position: absolute;
+    right: -80px;
+  }
+
+  /* Heart Rain */
+  .heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Prajna (My love) 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button class="yes-button" onclick="yesClick()">YES 💕</button>
+    <button class="no-button" onclick="noClick()">No 😢</button>
+  </div>
+</div>
+
+<script>
+  // ❤️ Heart Rain
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }
+  setInterval(createHeart, 300);
+
+  // 😈 NO Button Logic
+  let noClicks = 0;
+  const noButton = document.querySelector(".no-button");
+  const yesButton = document.querySelector(".yes-button");
+
+  const messages = [
+    "Are you sure? 🥺",
+    "Think again 😶",
+    "Last chance 😭"
+  ];
+
+  function noClick() {
+    noClicks++;
+
+    if (noClicks <= 3) {
+      noButton.textContent = messages[noClicks - 1];
+    } else {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    const size = parseFloat(window.getComputedStyle(yesButton).fontSize);
+    yesButton.style.fontSize = (size * 1.3) + "px";
+  }
+
+  // 💍 YES Click
+  function yesClick() {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background:#ffe5ec;
+        font-family:Poppins;
+        text-align:center;">
+        <h1 style="color:#e63946;">YAYYYYY 💖💖</h1>
+        <h2>You are my Valentine, Prajna 😍</h2>
+        <p style="font-size:45px;">🥰🌹💍❤️</p>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
